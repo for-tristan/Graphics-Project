@@ -1,0 +1,38 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run OpenGL Game",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "main.cpp",
+                "-o",
+                "game.exe",
+                "-lfreeglut",
+                "-lopengl32",
+                "-lglu32",
+                "-lgdi32",
+                "-lwinmm"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": [],
+            "problemMatcher": ["$gcc"],
+            "group": "build"
+        },
+        {
+            "label": "Launch Game",
+            "type": "shell",
+            "command": ".\\game.exe",
+            "dependsOn": "Run OpenGL Game",
+            "dependsOrder": "sequence",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": []
+        }
+    ]
+}
