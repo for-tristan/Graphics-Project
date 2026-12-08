@@ -13,14 +13,12 @@ const int NUM_CARS = 24;
 const float CAR_W = 1.0f;
 const float CAR_H = 0.65f;
 const int START_X = 7;
-
 // ---------- Global Variables ----------
 int playerX = START_X;
 int playerY = 0;
 float carX[NUM_CARS];
 int carY[NUM_CARS];
 int score = 0;
-
 // ---------- Function Prototypes ----------
 void InitGraphics(int argc, char* argv[]);
 void SetTransformations();
@@ -34,14 +32,12 @@ void OnSpecialKeyPress(int key, int x, int y);
 void CheckCollision();
 void CheckWin();
 void ShowScore();
-
 // ---------- Main ----------
 int main(int argc, char* argv[]) {
     InitCars();
     InitGraphics(argc, argv);
     return 0;
 }
-
 // ---------- Window Setup ----------
 void InitGraphics(int argc, char* argv[]) {
     glutInit(&argc, argv);
@@ -55,7 +51,6 @@ void InitGraphics(int argc, char* argv[]) {
     SetTransformations();
     glutMainLoop();
 }
-
 // ---------- Transformations ----------
 void SetTransformations() {
     glMatrixMode(GL_PROJECTION);
@@ -63,7 +58,6 @@ void SetTransformations() {
     gluOrtho2D(0, COLS, 0, ROWS);
     glMatrixMode(GL_MODELVIEW);
 }
-
 // ---------- Drawing Functions ----------
 void DrawRect(float x, float y, float w, float h) {
     glBegin(GL_QUADS);
@@ -73,7 +67,6 @@ void DrawRect(float x, float y, float w, float h) {
     glVertex2f(x, y + h);
     glEnd();
 }
-
 // ---------- Draw Road ----------
 void DrawRoad() {
     // Safe zones
@@ -90,7 +83,6 @@ void DrawRoad() {
     DrawRect(0, 9, COLS, 3);
     DrawRect(0, 13, COLS, 3);
 }
-
 // ---------- Draw Cars ----------
 void DrawCars() {
     glColor3f(0.89, 0.29, 0.29);
@@ -99,7 +91,6 @@ void DrawCars() {
         DrawRect(carX[i], carYPosition, CAR_W, CAR_H);
     }
 }
-
 // ---------- Initialize Cars ----------
 void InitCars() {
     for (int i = 0; i < NUM_CARS; i++) {
@@ -111,7 +102,6 @@ void InitCars() {
         carX[i] = ((i % 2) * 8 + (lane * 3)) % COLS;
     }
 }
-
 // ---------- Move Cars ----------
 void MoveCars() {
     for (int i = 0; i < NUM_CARS; i++) {
@@ -127,7 +117,6 @@ void MoveCars() {
         }
     }
 }
-
 // ---------- Check Collision ----------
 void CheckCollision() {
     for (int i = 0; i < NUM_CARS; i++) {
@@ -143,7 +132,6 @@ void CheckCollision() {
         }
     }
 }
-
 // ---------- Check Win ----------
 void CheckWin() {
     if (playerY == 16) {
@@ -153,14 +141,12 @@ void CheckWin() {
         playerY = 0;
     }
 }
-
 // ---------- Update Window Title ----------
 void ShowScore() {
     char title[50];
     sprintf(title, "Road Crossing - Score: %d", score);
     glutSetWindowTitle(title);
 }
-
 // ---------- Display ----------
 void OnDisplay() {
     glClearColor(1, 1, 1, 1);
@@ -175,7 +161,6 @@ void OnDisplay() {
     CheckCollision();
     Sleep(16);
 }
-
 // ---------- Keyboard Controls ----------
 void OnSpecialKeyPress(int key, int x, int y) {
     switch (key) {
@@ -196,7 +181,7 @@ void OnSpecialKeyPress(int key, int x, int y) {
             playerY--;
         break;
     }
-
+    
     CheckCollision();
 
     CheckWin();
